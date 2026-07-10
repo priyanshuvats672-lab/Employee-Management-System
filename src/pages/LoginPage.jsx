@@ -40,11 +40,11 @@ const LoginPage = ({ onLogin }) => {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-slate-900 via-purple-950 to-slate-900">
+    <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900">
       {/* Animated background orbs */}
-      <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-purple-600 rounded-full opacity-20 blur-3xl animate-pulse" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-indigo-600 rounded-full opacity-20 blur-3xl animate-pulse delay-1000" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-violet-500 rounded-full opacity-10 blur-3xl animate-pulse delay-500" />
+      <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-blue-600 rounded-full opacity-20 blur-3xl animate-pulse" />
+      <div className="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-cyan-600 rounded-full opacity-20 blur-3xl animate-pulse delay-1000" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-blue-500 rounded-full opacity-10 blur-3xl animate-pulse delay-500" />
 
       {/* Floating particles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -69,7 +69,7 @@ const LoginPage = ({ onLogin }) => {
 
           {/* Logo / Brand */}
           <div className="flex flex-col items-center mb-8">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-violet-500/40 mb-4">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-600 flex items-center justify-center shadow-lg shadow-blue-500/40 mb-4">
               <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
                   d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"
@@ -101,7 +101,7 @@ const LoginPage = ({ onLogin }) => {
                 Email Address
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-white/40 group-focus-within:text-violet-400 transition-colors duration-200">
+                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-white/40 group-focus-within:text-blue-400 transition-colors duration-200">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
                       d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
@@ -118,7 +118,7 @@ const LoginPage = ({ onLogin }) => {
                   className={`w-full bg-white/5 border text-white placeholder-white/25 rounded-xl pl-12 pr-4 py-3.5 text-sm focus:outline-none focus:ring-2 transition-all duration-200 ${
                     error
                       ? 'border-red-500/50 focus:border-red-500 focus:ring-red-500/20'
-                      : 'border-white/10 focus:border-violet-500 focus:ring-violet-500/30'
+                      : 'border-white/10 focus:border-blue-500 focus:ring-blue-500/30'
                   }`}
                 />
               </div>
@@ -130,7 +130,7 @@ const LoginPage = ({ onLogin }) => {
                 Password
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-white/40 group-focus-within:text-violet-400 transition-colors duration-200">
+                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-white/40 group-focus-within:text-blue-400 transition-colors duration-200">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
                       d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
@@ -147,7 +147,7 @@ const LoginPage = ({ onLogin }) => {
                   className={`w-full bg-white/5 border text-white placeholder-white/25 rounded-xl pl-12 pr-12 py-3.5 text-sm focus:outline-none focus:ring-2 transition-all duration-200 ${
                     error
                       ? 'border-red-500/50 focus:border-red-500 focus:ring-red-500/20'
-                      : 'border-white/10 focus:border-violet-500 focus:ring-violet-500/30'
+                      : 'border-white/10 focus:border-blue-500 focus:ring-blue-500/30'
                   }`}
                 />
                 <button
@@ -182,7 +182,7 @@ const LoginPage = ({ onLogin }) => {
                   onClick={() => setRememberMe(!rememberMe)}
                   className={`w-5 h-5 rounded-md border flex items-center justify-center transition-all duration-200 cursor-pointer ${
                     rememberMe
-                      ? 'bg-violet-600 border-violet-600'
+                      ? 'bg-blue-600 border-blue-600'
                       : 'bg-white/5 border-white/20 group-hover:border-white/40'
                   }`}
                 >
@@ -194,7 +194,7 @@ const LoginPage = ({ onLogin }) => {
                 </div>
                 <span className="text-white/60 text-sm select-none">Remember me</span>
               </label>
-              <button type="button" className="text-violet-400 text-sm hover:text-violet-300 transition-colors duration-200 font-medium">
+              <button type="button" className="text-blue-400 text-sm hover:text-blue-300 transition-colors duration-200 font-medium">
                 Forgot password?
               </button>
             </div>
@@ -203,7 +203,7 @@ const LoginPage = ({ onLogin }) => {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full mt-2 relative overflow-hidden bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-semibold py-3.5 rounded-xl transition-all duration-300 shadow-lg shadow-violet-600/40 hover:shadow-violet-500/60 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:translate-y-0 flex items-center justify-center gap-2"
+              className="w-full mt-2 relative overflow-hidden bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-semibold py-3.5 rounded-xl transition-all duration-300 shadow-lg shadow-blue-600/40 hover:shadow-blue-500/60 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:translate-y-0 flex items-center justify-center gap-2"
             >
               {isLoading ? (
                 <>

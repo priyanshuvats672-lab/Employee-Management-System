@@ -1,21 +1,24 @@
-import{ useState } from 'react'
+import { useState } from 'react'
+import { employees } from './data/user'
 import LoginPage from './pages/LoginPage'
 import AdminDashboard from './pages/AdminDashboard'
 import EmployeeDashboard from './pages/EmployeeDashboard'
+import { createTask, updateTaskStatus } from './services/taskServices'
 
 const App = () => {
   const [loggedInUser, setLoggedInUser] = useState(null)
   const [tasks, setTasks] = useState([])
 
+  const employeeList = employees
+
   function addTask(task) {
-    setTasks(prevTasks => [...prevTasks, { ...task , id: Date.now()}])
+    const newTask = createTask(taskData);
+    setTasks(prevTasks => [...prevTasks, newTask])
   }
 
   function updateTaskStatus(taskId, newStatus) {
-    setTasks(prevTasks =>
-      prevTasks.map(task =>
-        task.id === taskId ? { ...task, status: newStatus } : task
-      )
+    setTasks(prev =>
+    updateTaskStatus(prev, taskId, newStatus)
     )
   }
 
@@ -34,6 +37,8 @@ const App = () => {
   if (loggedInUser.role === 'admin') {
     return (
       <AdminDashboard
+        employees={employeeList}
+        tasks={tasks}
         addTask={addTask}
         user={loggedInUser}
         onLogout={handleLogout}

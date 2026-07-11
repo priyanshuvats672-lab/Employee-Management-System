@@ -3,8 +3,10 @@ import AssignTaskForm from './AssignTaskForm'
 import AdminNavbar from './AdminNavbar'
 import Statistics from './Statistics'
 import EmployeeList from './EmployeeList'
+import useAuth from '../../context/AuthContext'
 
-const AdminDashboard = ({ user, onLogout, addTask, employees, tasks = [] }) => {
+const AdminDashboard = ({ addTask, employees, tasks = [] }) => {
+    const { user } = useAuth()
     const [activeTab, setActiveTab] = useState('overview') // overview | create
     const [selectedEmployee, setSelectedEmployee] = useState(null)
 
@@ -39,10 +41,8 @@ const AdminDashboard = ({ user, onLogout, addTask, employees, tasks = [] }) => {
 
             {/* ─── NAVBAR ─── */}
             <AdminNavbar
-                user={user}
                 activeTab={activeTab}
                 changeActiveTab={handleActiveTab}
-                onLogout={onLogout}
             />
 
             {/* ─── MAIN CONTENT ─── */}

@@ -1,6 +1,9 @@
 import React from 'react'
+import useAuth from '../../context/AuthContext'
 
-const EmployeeNavbar = ({user , onLogout , employeeName}) => {
+const EmployeeNavbar = () => {
+  const { user, logout } = useAuth()
+  const employeeName = user?.name || 'Employee'
   return (
     <nav className="relative z-10 backdrop-blur-xl bg-white/5 border-b border-white/10 px-6 py-4">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
@@ -29,7 +32,7 @@ const EmployeeNavbar = ({user , onLogout , employeeName}) => {
               {employeeName.split(' ').map(n => n[0]).join('')}
             </div>
             <button
-              onClick={onLogout}
+              onClick={logout}
               className="flex items-center gap-1.5 bg-white/5 hover:bg-red-500/20 border border-white/10 hover:border-red-500/30 text-white/60 hover:text-red-400 px-3 py-2 rounded-xl text-sm transition-all duration-200"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

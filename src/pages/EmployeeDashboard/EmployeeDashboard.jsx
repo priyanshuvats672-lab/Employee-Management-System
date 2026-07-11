@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import EmployeeNavbar from './EmployeeNavbar'
 import TaskCard from './TaskCard'
+import useAuth from '../../context/AuthContext'
 
 // Map tab filter keys to task status values
 const TAB_FILTERS = {
@@ -9,7 +10,8 @@ const TAB_FILTERS = {
   completed: 'completed',
   failed:    'failed',
 }
-const EmployeeDashboard = ({ user, tasks = [], updateTaskStatus, onLogout }) => {
+const EmployeeDashboard = ({ tasks = [], updateTaskStatus }) => {
+  const { user } = useAuth()
   const [activeTab, setActiveTab] = useState('all')
 
   const employeeName = user?.name || 'Employee'
@@ -48,7 +50,7 @@ const EmployeeDashboard = ({ user, tasks = [], updateTaskStatus, onLogout }) => 
       <div className="fixed bottom-0 right-0 w-96 h-96 bg-cyan-600 rounded-full opacity-10 blur-3xl pointer-events-none" />
 
       {/* ─── NAVBAR ─── */}
-      <EmployeeNavbar employeeName={employeeName} user = {user} onLogout = {onLogout}/>
+      <EmployeeNavbar />
 
       {/* ─── MAIN ─── */}
       <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-8">

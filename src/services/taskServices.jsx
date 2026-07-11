@@ -7,10 +7,10 @@ export function createTask(taskData) {
     };
 }
 
-export function updateTaskStatus(tasks, taskId, status) {
+export function updateTaskStatus(tasks, taskId, newStatus) {
     return tasks.map(task =>
         task.id === taskId
-            ? { ...task, status }
+            ? { ...task, status : newStatus }
             : task
     )
 }

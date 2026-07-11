@@ -1,7 +1,9 @@
 import React, { useState } from 'react'
 import { admin, employees } from '../data/user'
+import useAuth from '../context/AuthContext'
 
-const LoginPage = ({ onLogin }) => {
+const LoginPage = () => {
+  const { login } = useAuth()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -17,7 +19,7 @@ const LoginPage = ({ onLogin }) => {
     setTimeout(() => {
       // Check admin
       if (email === admin.email && password === admin.password) {
-        onLogin({ ...admin })
+        login({ ...admin })
         setIsLoading(false)
         return
       }
@@ -28,7 +30,7 @@ const LoginPage = ({ onLogin }) => {
       )
 
       if (matchedEmployee) {
-        onLogin({ ...matchedEmployee })
+        login({ ...matchedEmployee })
         setIsLoading(false)
         return
       }

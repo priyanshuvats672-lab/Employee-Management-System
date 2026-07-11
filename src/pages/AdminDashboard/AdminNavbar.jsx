@@ -1,4 +1,7 @@
-const AdminNavbar = ({ user, activeTab, changeActiveTab, onLogout }) => {
+import useAuth from '../../context/AuthContext'
+
+const AdminNavbar = ({ activeTab, changeActiveTab }) => {
+    const { user, logout } = useAuth()
     const adminName = user?.name || 'Admin'
 
     return (
@@ -51,7 +54,7 @@ const AdminNavbar = ({ user, activeTab, changeActiveTab, onLogout }) => {
                         {adminName[0]}
                     </div>
                     <button
-                        onClick={onLogout}
+                        onClick={logout}
                         className="flex items-center gap-1.5 bg-white/5 hover:bg-red-500/20 border border-white/10 hover:border-red-500/30 text-white/60 hover:text-red-400 px-3 py-2 rounded-xl text-sm transition-all duration-200"
                     >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

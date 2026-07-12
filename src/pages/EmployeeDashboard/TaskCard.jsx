@@ -41,7 +41,7 @@ const TaskCard = ({ task, updateTaskStatus }) => {
       <div className="flex items-start justify-between gap-3">
         <div className="flex-1 min-w-0">
           <h3 className="text-white font-semibold text-base truncate">{task.title}</h3>
-          <p className="text-white/40 text-xs mt-0.5">Assigned: {task.createdAt}</p>
+          <p className="text-white/40 text-xs mt-0.5">Assigned: {new Date(task.createdAt).toLocaleDateString()}</p>
         </div>
         {/* Status badge */}
         <span className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full border flex-shrink-0 ${sc.badge}`}>

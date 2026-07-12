@@ -1,6 +1,7 @@
 import useAuth from '../../context/AuthContext'
+import NotificationBell from '../../components/notifications/NotificationBell'
 
-const AdminNavbar = ({ activeTab, changeActiveTab }) => {
+const AdminNavbar = ({ activeTab, changeActiveTab, unreadCount = 0 }) => {
     const { user, logout } = useAuth()
     const adminName = user?.name || 'Admin'
 
@@ -46,6 +47,13 @@ const AdminNavbar = ({ activeTab, changeActiveTab }) => {
 
                 {/* User + Logout */}
                 <div className="flex items-center gap-3">
+                    {/* Notification Bell */}
+                    <NotificationBell
+                        unreadCount={unreadCount}
+                        onClick={() => {changeActiveTab('notification');
+                                        onMarkAllNotificationsAsRead(user.id);
+                        }}
+                    />
                     <div className="hidden sm:flex flex-col items-end">
                         <span className="text-white text-sm font-medium">{adminName}</span>
                         <span className="text-white/40 text-xs">Administrator</span>

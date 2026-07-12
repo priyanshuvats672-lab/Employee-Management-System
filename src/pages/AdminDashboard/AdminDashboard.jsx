@@ -4,19 +4,22 @@ import AdminNavbar from './AdminNavbar'
 import Statistics from './Statistics'
 import EmployeeList from './EmployeeList'
 import useAuth from '../../context/AuthContext'
+import OverviewView from './view/OverviewView'
+import CreateTaskView from './view/CreateTaskView'
+import NotificationView from './view/NotificationView'
 
-const AdminDashboard = ({ addTask, employees, tasks = [] }) => {
+const AdminDashboard = ({ addTask, employees, tasks = [], notifications = [], onMarkAllNotificationsAsRead }) => {
     const { user } = useAuth()
-    const [activeTab, setActiveTab] = useState('overview') // overview | create
     const [selectedEmployee, setSelectedEmployee] = useState(null)
+    const [activeView, setActiveView] = useState("overview");
 
     const handleAssignEmployee = (empID) => {
         setSelectedEmployee(empID)
-        setActiveTab('create')
+        setActiveView('create')
     }
 
     const handleActiveTab = (tabID) => {
-        setActiveTab(tabID)
+        setActiveView(tabID)
     }
 
     const handleAssignTask = (e, form) => {
@@ -32,6 +35,7 @@ const AdminDashboard = ({ addTask, employees, tasks = [] }) => {
     }
 
     const adminName = user?.name || 'Admin'
+    const unreadCount = notifications.filter(n => !n.read).length
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white">
@@ -41,75 +45,43 @@ const AdminDashboard = ({ addTask, employees, tasks = [] }) => {
 
             {/* ─── NAVBAR ─── */}
             <AdminNavbar
-                activeTab={activeTab}
-                changeActiveTab={handleActiveTab}
+                activeTab={activeView}
+                changeActiveTab={(tabId) => {
+                    handleActiveTab(tabId)
+                    if (tabId === 'notification' && onMarkAllNotificationsAsRead) {
+                        onMarkAllNotificationsAsRead(null) // null = mark all (admin sees all)
+                    }
+                }}
+                unreadCount={unreadCount}
             />
 
             {/* ─── MAIN CONTENT ─── */}
             <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-8">
 
                 {/* ══════════ OVERVIEW TAB ══════════ */}
-                {activeTab === 'overview' && (
-                    <>
-                        {/* Welcome Banner */}
-                        <div className="mb-8 bg-gradient-to-r from-blue-600/30 to-cyan-600/20 border border-blue-500/20 rounded-3xl p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-                            <div>
-                                <p className="text-blue-300 text-sm font-semibold uppercase tracking-widest mb-1">Admin Dashboard</p>
-                                <h1 className="text-3xl md:text-4xl font-bold text-white">
-                                    Welcome back, <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">{adminName} 👋</span>
-                                </h1>
-                                <p className="text-white/50 mt-2 text-sm">Manage your team, assign tasks, and track progress — all in one place.</p>
-                            </div>
-                            <button
-                                onClick={() => setActiveTab('create')}
-                                className="flex items-center gap-2 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-semibold px-5 py-3 rounded-xl shadow-lg shadow-blue-600/30 hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap"
-                            >
-                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                                </svg>
-                                Assign Task
-                            </button>
-                        </div>
-
-                        {/* Stats Row */}
-                        <Statistics employeeList={employees} tasks={tasks} />
-
-                        {/* Employees List */}
-                        <EmployeeList
-                            employees={employees}
-                            tasks={tasks}
-                            onAssignEmployee={handleAssignEmployee}
-                        />
-                    </>
+                {activeView === 'overview' && (
+                    <OverviewView
+                        adminName={adminName}
+                        employees={employees}
+                        tasks={tasks}
+                        setActiveTab={handleActiveTab}
+                        handleAssignEmployee={handleAssignEmployee}
+                    />
                 )}
 
                 {/* ══════════ CREATE TASK TAB ══════════ */}
-                {activeTab === 'create' && (
-                    <div className="max-w-2xl mx-auto">
-                        {/* Header */}
-                        <div className="mb-6">
-                            <button
-                                onClick={() => setActiveTab('overview')}
-                                className="flex items-center gap-2 text-white/50 hover:text-white text-sm mb-4 transition-colors duration-200"
-                            >
-                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                                </svg>
-                                Back to Overview
-                            </button>
-                            <h2 className="text-3xl font-bold text-white">Create &amp; Assign Task</h2>
-                            <p className="text-white/40 text-sm mt-1">Fill in the details below to assign a task to an employee.</p>
-                        </div>
+                {activeView === 'create' && (
+                    <CreateTaskView
+                        handleAssignTask={handleAssignTask}
+                        employees={employees}
+                        selectedEmployee={selectedEmployee}
+                        setSelectedEmployee={setSelectedEmployee}
+                        setActiveTab={handleActiveTab}
+                    />
+                )}
 
-                        {/* Form Card */}
-                        <AssignTaskForm
-                            handleAssignTask={handleAssignTask}
-                            employeeList={employees}
-                            selectedEmployee={selectedEmployee}
-                            onEmployeeChange={setSelectedEmployee}
-                            onTaskAssigned={() => setActiveTab('overview')}
-                        />
-                    </div>
+                {activeView === 'notification' && (
+                    <NotificationView notifications={notifications} />
                 )}
             </main>
         </div>

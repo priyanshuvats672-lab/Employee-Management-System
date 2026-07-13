@@ -19,7 +19,7 @@ const NotificationView = ({ notifications = [], onBack, unreadCount = 0, onBellC
                 {/* Back button */}
                 <button
                     onClick={onBack}
-                    className="flex items-center gap-2 text-white/50 hover:text-white text-sm mb-6 transition-colors duration-200"
+                    className="flex cursor-pointer items-center gap-2 text-white/50 hover:text-white text-sm mb-6 transition-colors duration-200"
                 >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />

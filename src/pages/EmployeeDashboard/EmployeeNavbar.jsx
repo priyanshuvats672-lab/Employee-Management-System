@@ -36,7 +36,7 @@ const EmployeeNavbar = ({ unreadCount = 0, onBellClick }) => {
           </div>
           <button
             onClick={logout}
-            className="flex items-center gap-1.5 bg-white/5 hover:bg-red-500/20 border border-white/10 hover:border-red-500/30 text-white/60 hover:text-red-400 px-3 py-2 rounded-xl text-sm transition-all duration-200"
+            className="flex cursor-pointer items-center gap-1.5 bg-white/5 hover:bg-red-500/20 border border-white/10 hover:border-red-500/30 text-white/60 hover:text-red-400 px-3 py-2 rounded-xl text-sm transition-all duration-200"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}

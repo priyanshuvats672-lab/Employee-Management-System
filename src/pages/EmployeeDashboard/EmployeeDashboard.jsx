@@ -16,8 +16,7 @@ const EmployeeDashboard = ({ tasks = [], updateTaskStatus, notifications = [] , 
 
 
   return (
-    <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-8">
-
+    <>
       {/* ══════════ OVERVIEW TAB ══════════ */}
       {activeView === 'tasks' && (
         <TaskView
@@ -25,10 +24,10 @@ const EmployeeDashboard = ({ tasks = [], updateTaskStatus, notifications = [] , 
           updateTaskStatus={updateTaskStatus}
           employeeName={employeeName}
           unreadCount={unreadCount}
-          onBellClick={() => {setActiveView('notification')
-                            onMarkAllNotificationsAsRead(user.id)
-          }
-          }
+          onBellClick={() => {
+            setActiveView('notification')
+            onMarkAllNotificationsAsRead(user.id)
+          }}
         />
       )}
 
@@ -41,7 +40,7 @@ const EmployeeDashboard = ({ tasks = [], updateTaskStatus, notifications = [] , 
           onBellClick={() => setActiveView('notification')}
         />
       )}
-    </main>
+    </>
   )
 }
 

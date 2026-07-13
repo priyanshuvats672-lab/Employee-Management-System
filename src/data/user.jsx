@@ -4,6 +4,7 @@ export const admin = {
   email: "admin@company.com",
   password: "admin123",
   role: "admin",
+  profile: 'https://images.unsplash.com/photo-1783615693285-83b2017529b5?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwxMDJ8fHxlbnwwfHx8fHw%3D',
 };
 
 export const employees = [

@@ -58,12 +58,21 @@ const AdminNavbar = ({ activeTab, changeActiveTab, unreadCount = 0 }) => {
                         <span className="text-white text-sm font-medium">{adminName}</span>
                         <span className="text-white/40 text-xs">Administrator</span>
                     </div>
-                    <div className="w-9 h-9 rounded-full bg-gradient-to-br from-blue-500 to-cyan-600 flex items-center justify-center font-bold text-sm shadow-lg">
-                        {adminName[0]}
+                    <div className="w-9 h-9 rounded-full overflow-hidden bg-gradient-to-br from-blue-500 to-cyan-600 flex items-center justify-center font-bold text-sm shadow-lg shadow-blue-500/30 ring-2 ring-white/10">
+                        {user?.profile ? (
+                            <img
+                                src={user.profile}
+                                alt={adminName}
+                                className="w-full h-full object-cover"
+                                
+                            />
+                        ) : (
+                            <span className="text-white">{adminName.charAt(0).toUpperCase()}</span>
+                        )}
                     </div>
                     <button
                         onClick={logout}
-                        className="flex items-center gap-1.5 bg-white/5 hover:bg-red-500/20 border border-white/10 hover:border-red-500/30 text-white/60 hover:text-red-400 px-3 py-2 rounded-xl text-sm transition-all duration-200"
+                        className="flex cursor-pointer items-center gap-1.5 bg-white/5 hover:bg-red-500/20 border border-white/10 hover:border-red-500/30 text-white/60 hover:text-red-400 px-3 py-2 rounded-xl text-sm transition-all duration-200"
                     >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
